@@ -6,118 +6,118 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
+  /* Joukkueen Instagram-tyyli: tumma rouhea tausta, punaiset siveltimenvedot,
+     valkoinen tiivis kursiivi, punaiset vinot otsikkobannerit. */
   :root {
-    --musta: #0b0b0c;
-    --musta-2: #17171a;
+    --musta: #0c0c0d;
     --punainen: #d3121f;
-    --punainen-tumma: #8e0a14;
+    --punainen-tumma: #7d0911;
     --hopea: #c3c7cc;
-    --hopea-tumma: #7d828a;
     --valkoinen: #ffffff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1350px; background: var(--musta); }
   body { font-family: "Oswald", "Inter", sans-serif; color: var(--valkoinen); overflow: hidden; }
 
-  .kangas {
-    position: relative; width: 1080px; height: 1350px; overflow: hidden;
-    background:
-      radial-gradient(ellipse 900px 600px at 85% -5%, rgba(211,18,31,.35), transparent 70%),
-      linear-gradient(180deg, #121214 0%, var(--musta) 55%, #050506 100%);
-  }
-  /* Vinot punaiset raidat taustalla */
-  .raita { position: absolute; transform: skewX(-18deg); }
-  .raita.a { top: -40px; right: 70px; width: 46px; height: 270px; background: var(--punainen); }
-  .raita.b { top: -40px; right: 0px; width: 18px; height: 270px; background: var(--hopea); opacity: .55; }
-  .raita.c { bottom: -30px; left: -60px; width: 520px; height: 14px; transform: none; background: var(--punainen); }
-  .jaa { position: absolute; inset: 0;
-    background-image: repeating-linear-gradient(-18deg, rgba(255,255,255,.018) 0 2px, transparent 2px 14px); }
+  .kangas { position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: radial-gradient(ellipse 800px 700px at 50% 35%, #1c1c1f, var(--musta) 70%); }
+  .tausta { position: absolute; inset: 0; }
 
-  .sisalto { position: relative; padding: 64px 72px 0; height: 100%; display: flex; flex-direction: column; }
+  .sisalto { position: relative; padding: 46px 56px 0; height: 100%; display: flex; flex-direction: column; }
 
   /* Ylätunniste */
-  .yla { display: flex; align-items: center; gap: 28px; }
-  .logo {
-    width: 132px; height: 132px; flex: none; border-radius: 50%;
-    display: grid; place-items: center; text-align: center;
-    border: 3px dashed var(--hopea-tumma); color: var(--hopea-tumma);
-    font-size: 18px; letter-spacing: 2px; line-height: 1.15; text-transform: uppercase;
+  .yla { display: flex; align-items: center; gap: 26px; }
+  .logo { width: 290px; height: 200px; flex: none; display: grid; place-items: center;
+    border: 3px dashed #666; border-radius: 50%; color: #888; text-transform: uppercase; letter-spacing: 2px; }
+  .logo.on-kuva { border: none; border-radius: 0; }
+  .logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
+  .otsikko { flex: 1; }
+  .otsikko h1 {
+    font-family: "Oswald", sans-serif; font-weight: 700; font-size: 114px; line-height: .95;
+    text-transform: uppercase; letter-spacing: -1px; transform: skewX(-9deg);
+    text-shadow: 0 4px 0 rgba(0,0,0,.6);
   }
-  .logo img { width: 100%; height: 100%; object-fit: contain; }
-  .logo.on-kuva { border: none; border-radius: 0; width: 250px; height: 172px; margin-left: -8px; }
-  .otsikko .tag {
-    display: inline-block; background: var(--punainen); color: var(--valkoinen);
-    font-weight: 600; font-size: 24px; letter-spacing: 6px; padding: 4px 14px 4px 16px;
+  .otsikko .viiva { height: 12px; margin: 10px 0 14px; background: var(--punainen);
+    clip-path: polygon(0 30%, 100% 0, 98% 100%, 2% 80%); }
+  .otsikko .ala-otsikko { font-size: 34px; font-weight: 600; letter-spacing: 16px; text-transform: uppercase; padding-left: 6px; }
+
+  /* Ottelurivi */
+  .ottelu { margin-top: 26px; display: flex; align-items: stretch; gap: 0; }
+  .joukkue {
+    flex: 1; display: grid; place-items: center; text-align: center;
+    border: 3px solid var(--valkoinen); background: rgba(0,0,0,.65);
+    font-weight: 700; font-size: 38px; line-height: 1; text-transform: uppercase; padding: 14px 10px;
     transform: skewX(-12deg);
   }
-  .otsikko .tag span { display: inline-block; transform: skewX(12deg); }
-  .otsikko h1 {
-    font-family: "Bebas Neue", "Oswald", sans-serif; font-weight: 400;
-    font-size: 116px; line-height: .86; letter-spacing: 2px; margin-top: 12px;
-  }
-  .otsikko h1 em { font-style: normal; color: var(--punainen); }
+  .joukkue > span { transform: skewX(12deg); font-style: italic; }
+  .joukkue.salem > span { color: var(--valkoinen); }
+  .vs { display: grid; place-items: center; width: 110px; margin: 0 -3px; background: var(--punainen);
+    font-family: "Bebas Neue", sans-serif; font-size: 58px; transform: skewX(-12deg); z-index: 1; }
+  .tiedot { margin-top: 14px; text-align: center; font-size: 26px; letter-spacing: 4px; color: var(--hopea); text-transform: uppercase; }
+  .tiedot b { color: var(--valkoinen); font-weight: 600; }
+  .tiedot i { color: var(--punainen); font-style: normal; padding: 0 10px; }
 
-  .ottelu {
-    margin-top: 34px; display: flex; align-items: center; gap: 22px;
-    border-top: 2px solid rgba(195,199,204,.25); border-bottom: 2px solid rgba(195,199,204,.25);
-    padding: 16px 0;
+  /* Osiot */
+  .osio { margin-top: 22px; }
+  .banneri {
+    display: inline-block; background: var(--punainen); padding: 4px 46px 4px 22px; margin-bottom: 12px;
+    clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
   }
-  .ottelu .joukkue { font-size: 40px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-  .ottelu .vs { font-size: 26px; color: var(--punainen); font-weight: 600; letter-spacing: 3px; }
-  .ottelu .vastustaja { color: var(--hopea); }
-  .ottelu .tiedot { margin-left: auto; text-align: right; color: var(--hopea); font-size: 24px; line-height: 1.2; letter-spacing: 2px; text-transform: uppercase; }
-  .ottelu .tiedot b { color: var(--valkoinen); font-weight: 600; }
+  .banneri span { display: block; font-size: 32px; font-weight: 700; font-style: italic; letter-spacing: 1px; text-transform: uppercase; transform: skewX(-10deg); }
 
-  /* Kokoonpano */
-  .osio { margin-top: 34px; }
-  .osio-otsikko {
-    display: flex; align-items: center; gap: 14px;
-    font-size: 22px; letter-spacing: 6px; color: var(--hopea); text-transform: uppercase; font-weight: 500;
-    margin-bottom: 12px;
-  }
-  .osio-otsikko::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(195,199,204,.35), transparent); }
+  .rivi { display: grid; gap: 12px; margin-bottom: 10px; }
+  .rivi.h { grid-template-columns: repeat(3, 1fr); }
+  .rivi.p { grid-template-columns: repeat(2, 1fr); width: 68%; }
+  .rivi.m { grid-template-columns: 1fr; width: 46%; }
 
-  .rivi { display: grid; gap: 12px; margin-bottom: 12px; align-items: stretch; }
-  .rivi.h { grid-template-columns: 64px repeat(3, 1fr); }
-  .rivi.p { grid-template-columns: 64px repeat(2, 1fr); }
-  .rivi.m { grid-template-columns: 64px 1fr; }
-  .nro-tunnus {
-    display: grid; place-items: center; background: var(--punainen);
-    font-family: "Bebas Neue", sans-serif; font-size: 40px; line-height: 1;
-    clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
-    padding-right: 10px;
-  }
   .pelaaja {
-    position: relative; display: flex; align-items: center; gap: 16px;
-    background: linear-gradient(180deg, var(--musta-2), #101012);
-    border: 1px solid rgba(195,199,204,.16); border-left: 5px solid var(--punainen);
-    padding: 12px 16px; min-height: 92px;
+    position: relative; display: flex; align-items: stretch; height: 64px;
+    border: 2px solid rgba(255,255,255,.9); background: rgba(8,8,9,.82);
+    transform: skewX(-10deg);
   }
   .pelaaja .nro {
-    font-family: "Bebas Neue", sans-serif; font-size: 58px; line-height: 1;
-    color: var(--punainen); min-width: 58px; text-align: center;
+    display: grid; place-items: center; min-width: 74px; background: var(--punainen);
+    font-family: "Bebas Neue", sans-serif; font-size: 44px; line-height: 1; padding-top: 3px;
   }
-  .pelaaja .nimi { line-height: 1.05; min-width: 0; }
-  .pelaaja .etu { margin-bottom: 4px; font-size: 18px; color: var(--hopea); letter-spacing: 1px; text-transform: uppercase; }
-  .pelaaja .suku { line-height: 1.12; font-size: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
-  .pelaaja .suku.pitka { font-size: 25px; }
-  .pelaaja .rooli {
-    position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; display: grid; place-items: center;
-    background: var(--valkoinen); color: var(--musta); font-weight: 700; font-size: 19px; border-radius: 50%;
+  .pelaaja .nro > span, .pelaaja .suku { transform: skewX(10deg); }
+  .pelaaja .suku {
+    display: flex; align-items: center; gap: 10px; padding: 0 14px;
+    font-size: 31px; font-weight: 700; font-style: italic; text-transform: uppercase; white-space: nowrap;
   }
-  .rivi.m .pelaaja { justify-content: flex-start; }
+  .pelaaja .suku.pitka { font-size: 26px; }
+  .pelaaja .rooli { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--valkoinen); color: var(--musta); font-size: 18px; font-style: normal; }
 
-  .ala {
-    margin-top: auto; display: flex; align-items: center; justify-content: space-between;
-    padding: 22px 0 40px; color: var(--hopea); letter-spacing: 6px; font-size: 22px; text-transform: uppercase;
-  }
-  .ala b { color: var(--punainen); font-weight: 700; }
+  .maskotti { position: absolute; right: -10px; bottom: 0; width: 420px; pointer-events: none;
+    filter: drop-shadow(-10px 0 24px rgba(0,0,0,.7)); }
+  .maskotti img { width: 100%; display: block; }
+
+  .ala { margin-top: auto; padding: 0 0 34px; font-size: 26px; letter-spacing: 8px; font-weight: 600; color: var(--hopea); position: relative; }
+  .ala b { color: var(--punainen); }
 </style>
 </head>
 <body>
 <div class="kangas">
-  <div class="jaa"></div>
-  <div class="raita a"></div><div class="raita b"></div><div class="raita c"></div>
+  <!-- Rouhea tausta ja punaiset siveltimenvedot -->
+  <svg class="tausta" viewBox="0 0 1080 1350" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="kohina"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+      <filter id="raapaisu"><feTurbulence type="fractalNoise" baseFrequency=".02 .35" numOctaves="3" seed="8"/>
+        <feDisplacementMap in="SourceGraphic" scale="34"/></filter>
+      <filter id="viirut"><feTurbulence type="fractalNoise" baseFrequency=".004 .6" numOctaves="2" seed="5"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.55"/></filter>
+    </defs>
+    <rect width="1080" height="1350" filter="url(#viirut)" opacity=".18" transform="rotate(-12 540 675)"/>
+    <g filter="url(#raapaisu)">
+      <path d="M-40 230 L520 -40 L600 -40 L-40 300 Z" fill="#d3121f" opacity=".9"/>
+      <path d="M740 -20 L1120 -20 L1120 40 L700 160 Z" fill="#d3121f" opacity=".85"/>
+      <path d="M-40 1150 L620 930 L640 960 L-40 1230 Z" fill="#7d0911" opacity=".7"/>
+      <path d="M560 1350 L1120 1000 L1120 1120 L700 1350 Z" fill="#d3121f" opacity=".9"/>
+    </g>
+    <rect width="1080" height="1350" filter="url(#kohina)"/>
+  </svg>
+  <div class="maskotti" id="maskotti"></div>
   <div class="sisalto" id="sisalto"></div>
 </div>
 
@@ -133,29 +133,29 @@ window.piirra = function (ottelu, asetukset) {
     const p = hae(n);
     const suku = p.oikea_sukunimi || p.sukunimi;
     return `<div class="pelaaja">
-      <div class="nro">${p.numero}</div>
-      <div class="nimi"><div class="etu">${esc(p.etunimi)}</div>
-      <div class="suku${suku.length > 11 ? " pitka" : ""}">${esc(suku)}</div></div>
-      ${p.rooli ? `<div class="rooli">${esc(p.rooli)}</div>` : ""}
+      <div class="nro"><span>${p.numero}</span></div>
+      <div class="suku${suku.length > 11 ? " pitka" : ""}">${esc(suku)}${p.rooli ? `<span class="rooli">${esc(p.rooli)}</span>` : ""}</div>
     </div>`;
   };
-  const rivi = (luokka, tunnus, numerot) =>
-    `<div class="rivi ${luokka}"><div class="nro-tunnus">${tunnus}</div>${numerot.map(kortti).join("")}</div>`;
+  const rivi = (luokka, numerot) => `<div class="rivi ${luokka}">${numerot.map(kortti).join("")}</div>`;
 
   const [v, k, p] = ottelu.pvm.split("-").map(Number);
   const pv = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"][new Date(v, k - 1, p).getDay()];
   const kv = { koti: "Kotiottelu", vieras: "Vierasottelu" }[ottelu.koti_vieras];
-  const aika = ottelu.aloitusaika ? `klo <b>${esc(ottelu.aloitusaika)}</b>` : "";
-  const paikka = ottelu.paikka ? esc(ottelu.paikka) : (kv ? esc(kv) : "");
-  const tiedot = [`${pv} <b>${p}.${k}.${v}</b>`, aika, paikka].filter(Boolean).join("<br>");
+  const osat = [`${pv} <b>${p}.${k}.${v}</b>`];
+  if (ottelu.aloitusaika) osat.push(`klo <b>${esc(ottelu.aloitusaika)}</b>`);
+  if (ottelu.paikka) osat.push(esc(ottelu.paikka)); else if (kv) osat.push(kv);
+  const tiedot = osat.join("<i>/</i>");
+
   // Kotijoukkue ensin
-  const salem = `<div class="joukkue">Salem Zealots</div>`;
-  const vast = `<div class="joukkue vastustaja">${esc(ottelu.vastustaja)}</div>`;
+  const salem = `<div class="joukkue salem"><span>Salem<br>Zealots</span></div>`;
+  const vast = `<div class="joukkue"><span>${esc(ottelu.vastustaja).replace(" ", "<br>")}</span></div>`;
   const parit = ottelu.koti_vieras === "vieras" ? [vast, salem] : [salem, vast];
 
   const logo = asetukset.logo
     ? `<div class="logo on-kuva"><img src="${esc(asetukset.logo)}" alt=""></div>`
-    : `<div class="logo">Logo<br>tähän</div>`;
+    : `<div class="logo">Logo</div>`;
+  if (asetukset.maskotti) document.getElementById("maskotti").innerHTML = `<img src="${esc(asetukset.maskotti)}" alt="">`;
 
   const mv = kp.aloittava_maalivahti ?? kp.maalivahdit[0]?.numero;
 
@@ -163,29 +163,26 @@ window.piirra = function (ottelu, asetukset) {
     <div class="yla">
       ${logo}
       <div class="otsikko">
-        <div class="tag"><span>OTTELUPÄIVÄ</span></div>
-        <h1>Kokoonpano<em>.</em></h1>
+        <h1>Kokoonpano</h1>
+        <div class="viiva"></div>
+        <div class="ala-otsikko">Illan otteluun</div>
       </div>
     </div>
-    <div class="ottelu">
-      ${parit[0]}
-      <div class="vs">VS</div>
-      ${parit[1]}
-      <div class="tiedot">${tiedot}</div>
+    <div class="ottelu">${parit[0]}<div class="vs">VS</div>${parit[1]}</div>
+    <div class="tiedot">${tiedot}</div>
+    <div class="osio">
+      <div class="banneri"><span>Hyökkääjät</span></div>
+      ${kp.ketjut.map(c => rivi("h", c.pelaajat)).join("")}
     </div>
     <div class="osio">
-      <div class="osio-otsikko">Hyökkäys</div>
-      ${kp.ketjut.map(c => rivi("h", c.ketju, c.pelaajat)).join("")}
+      <div class="banneri"><span>Puolustajat</span></div>
+      ${kp.puolustusparit.map(c => rivi("p", c.pelaajat)).join("")}
     </div>
     <div class="osio">
-      <div class="osio-otsikko">Puolustus</div>
-      ${kp.puolustusparit.map(c => rivi("p", c.pari, c.pelaajat)).join("")}
+      <div class="banneri"><span>Maalivahti</span></div>
+      ${rivi("m", [mv])}
     </div>
-    <div class="osio">
-      <div class="osio-otsikko">Maalivahti</div>
-      ${rivi("m", "MV", [mv])}
-    </div>
-    <div class="ala"><span>#SalemZealots</span><span><b>Go</b> Zealots!</span></div>
+    <div class="ala">#SALEM<b>ZEALOTS</b></div>
   `;
 };
 </script>

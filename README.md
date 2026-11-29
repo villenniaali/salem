@@ -14,4 +14,5 @@ Joukkueen tilastot ja markkinointimateriaali.
   - Renderöinti: `node marketing/kokoonpano/render.js ottelut/<ottelu>.json` (vaatii Playwrightin)
   - Ottelutiedoston valinnaiset kentät: `"aloitusaika": "20.30"`, `"paikka": "Nokian jäähalli"` ja `"koti_vieras": "koti"`/`"vieras"` (kotijoukkue näytetään ensin)
   - Logo luetaan tiedostosta `marketing/logo.png`; ilman sitä näkyy paikkamerkki
+- `marketing/maskotti/` – stilisoitu huppupäinen maskotti: `maskotti.svg` ja `maskotti.png`. Päivitys: `node marketing/maskotti/render-maskotti.js`
 - `marketing/logo/` – stilisoitu joukkueen logo: `logo.svg` (lähde) ja `logo.png` (läpinäkyvä). Päivitys: `node marketing/logo/render-logo.js`

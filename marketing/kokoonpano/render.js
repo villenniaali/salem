@@ -5,7 +5,7 @@
 //
 // Grafiikka lukee ottelutiedostosta myös kentät `koti_vieras` ("koti"/"vieras")
 // ja `aloitusaika` (esim. "19.30"), jos ne on täytetty. Logo otetaan
-// tiedostosta marketing/logo.png, jos se on olemassa; muuten näkyy paikkamerkki.
+// tiedostosta marketing/logo.png ja maskotti tiedostosta marketing/maskotti/maskotti.png.
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
@@ -18,10 +18,10 @@ const { chromium } = require("playwright");
   }
   const ottelu = JSON.parse(fs.readFileSync(tiedosto, "utf8"));
   const logoPolku = path.join(__dirname, "..", "logo.png");
+  const dataUrl = p => (fs.existsSync(p) ? "data:image/png;base64," + fs.readFileSync(p).toString("base64") : null);
   const asetukset = {
-    logo: fs.existsSync(logoPolku)
-      ? "data:image/png;base64," + fs.readFileSync(logoPolku).toString("base64")
-      : null,
+    logo: dataUrl(logoPolku),
+    maskotti: dataUrl(path.join(__dirname, "..", "maskotti", "maskotti.png")),
   };
 
   const selain = await chromium.launch();
