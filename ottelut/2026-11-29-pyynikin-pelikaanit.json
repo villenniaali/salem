@@ -120,7 +120,24 @@
           60
         ]
       }
-    ]
+    ],
+    "puolustusparit": [
+      {
+        "pari": 1,
+        "pelaajat": [
+          34,
+          26
+        ]
+      },
+      {
+        "pari": 2,
+        "pelaajat": [
+          73,
+          14
+        ]
+      }
+    ],
+    "aloittava_maalivahti": 1
   },
   "maalit": [],
   "pisteet": []
