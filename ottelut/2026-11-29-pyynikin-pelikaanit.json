@@ -63,7 +63,8 @@
       {
         "numero": 60,
         "sukunimi": "Syvänen",
-        "etunimi": "Jesse"
+        "etunimi": "Jesse",
+        "oikea_sukunimi": "Ramsten"
       },
       {
         "numero": 71,
@@ -117,8 +118,7 @@
           25,
           28,
           60
-        ],
-        "huom": "Syvänen pelaa Ramstenin paikalla (Ramsten ei kokoonpanossa)"
+        ]
       }
     ]
   },
