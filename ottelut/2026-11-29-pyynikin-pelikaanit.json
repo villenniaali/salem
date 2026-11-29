@@ -6,25 +6,120 @@
   "lahde": "tulospalvelu.leijonat.fi (kuvakaappaus kokoonpanosta)",
   "kokoonpano": {
     "maalivahdit": [
-      { "numero": 1, "sukunimi": "Mörö", "etunimi": "Pekko" }
+      {
+        "numero": 1,
+        "sukunimi": "Mörö",
+        "etunimi": "Pekko"
+      }
     ],
     "kenttapelaajat": [
-      { "numero": 14, "sukunimi": "Hieta-aho", "etunimi": "Erik" },
-      { "numero": 19, "sukunimi": "Rantala", "etunimi": "Ville", "rooli": "C" },
-      { "numero": 21, "sukunimi": "Korppi", "etunimi": "Miika" },
-      { "numero": 24, "sukunimi": "Bezek", "etunimi": "Christopher" },
-      { "numero": 25, "sukunimi": "Sainio", "etunimi": "Ville-Matti" },
-      { "numero": 26, "sukunimi": "Vesaranta", "etunimi": "Veeti" },
-      { "numero": 28, "sukunimi": "Peltonen", "etunimi": "Henri" },
-      { "numero": 34, "sukunimi": "Walker Langholz", "etunimi": "Helmut" },
-      { "numero": 35, "sukunimi": "Aaramaa", "etunimi": "Saku-Pekka", "rooli": "A" },
-      { "numero": 60, "sukunimi": "Syvänen", "etunimi": "Jesse" },
-      { "numero": 71, "sukunimi": "Björninen", "etunimi": "Eemil" },
-      { "numero": 73, "sukunimi": "Vettenranta", "etunimi": "Oskari" },
-      { "numero": 84, "sukunimi": "Vine", "etunimi": "Ville-Topias", "rooli": "A" }
+      {
+        "numero": 14,
+        "sukunimi": "Hieta-aho",
+        "etunimi": "Erik"
+      },
+      {
+        "numero": 19,
+        "sukunimi": "Rantala",
+        "etunimi": "Ville",
+        "rooli": "C"
+      },
+      {
+        "numero": 21,
+        "sukunimi": "Korppi",
+        "etunimi": "Miika"
+      },
+      {
+        "numero": 24,
+        "sukunimi": "Bezek",
+        "etunimi": "Christopher"
+      },
+      {
+        "numero": 25,
+        "sukunimi": "Sainio",
+        "etunimi": "Ville-Matti"
+      },
+      {
+        "numero": 26,
+        "sukunimi": "Vesaranta",
+        "etunimi": "Veeti"
+      },
+      {
+        "numero": 28,
+        "sukunimi": "Peltonen",
+        "etunimi": "Henri"
+      },
+      {
+        "numero": 34,
+        "sukunimi": "Walker Langholz",
+        "etunimi": "Helmut"
+      },
+      {
+        "numero": 35,
+        "sukunimi": "Aaramaa",
+        "etunimi": "Saku-Pekka",
+        "rooli": "A"
+      },
+      {
+        "numero": 60,
+        "sukunimi": "Syvänen",
+        "etunimi": "Jesse"
+      },
+      {
+        "numero": 71,
+        "sukunimi": "Björninen",
+        "etunimi": "Eemil"
+      },
+      {
+        "numero": 73,
+        "sukunimi": "Vettenranta",
+        "etunimi": "Oskari"
+      },
+      {
+        "numero": 84,
+        "sukunimi": "Vine",
+        "etunimi": "Ville-Topias",
+        "rooli": "A"
+      }
     ],
     "toimihenkilot": [
-      { "nimi": "Aaramaa Saku-Pekka", "roolit": ["Joukkueenjohtaja", "Pää-/vastuuvalmentaja", "Lääkäri", "Huoltaja", "Tiedottaja"] }
+      {
+        "nimi": "Aaramaa Saku-Pekka",
+        "roolit": [
+          "Joukkueenjohtaja",
+          "Pää-/vastuuvalmentaja",
+          "Lääkäri",
+          "Huoltaja",
+          "Tiedottaja"
+        ]
+      }
+    ],
+    "ketjut": [
+      {
+        "ketju": 1,
+        "pelaajat": [
+          35,
+          19,
+          21
+        ]
+      },
+      {
+        "ketju": 2,
+        "pelaajat": [
+          71,
+          24,
+          84
+        ]
+      },
+      {
+        "ketju": 3,
+        "pelaajat": [
+          25,
+          28,
+          60
+        ],
+        "huom": "Syvänen pelaa Ramstenin paikalla (Ramsten ei kokoonpanossa)"
+      }
     ]
   },
   "maalit": [],
