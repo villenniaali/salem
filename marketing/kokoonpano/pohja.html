@@ -27,8 +27,8 @@
   }
   /* Vinot punaiset raidat taustalla */
   .raita { position: absolute; transform: skewX(-18deg); }
-  .raita.a { top: -40px; right: 120px; width: 46px; height: 270px; background: var(--punainen); }
-  .raita.b { top: -40px; right: 46px; width: 18px; height: 270px; background: var(--hopea); opacity: .55; }
+  .raita.a { top: -40px; right: 70px; width: 46px; height: 270px; background: var(--punainen); }
+  .raita.b { top: -40px; right: 0px; width: 18px; height: 270px; background: var(--hopea); opacity: .55; }
   .raita.c { bottom: -30px; left: -60px; width: 520px; height: 14px; transform: none; background: var(--punainen); }
   .jaa { position: absolute; inset: 0;
     background-image: repeating-linear-gradient(-18deg, rgba(255,255,255,.018) 0 2px, transparent 2px 14px); }
@@ -44,7 +44,7 @@
     font-size: 18px; letter-spacing: 2px; line-height: 1.15; text-transform: uppercase;
   }
   .logo img { width: 100%; height: 100%; object-fit: contain; }
-  .logo.on-kuva { border: none; }
+  .logo.on-kuva { border: none; border-radius: 0; width: 250px; height: 172px; margin-left: -8px; }
   .otsikko .tag {
     display: inline-block; background: var(--punainen); color: var(--valkoinen);
     font-weight: 600; font-size: 24px; letter-spacing: 6px; padding: 4px 14px 4px 16px;
@@ -53,7 +53,7 @@
   .otsikko .tag span { display: inline-block; transform: skewX(12deg); }
   .otsikko h1 {
     font-family: "Bebas Neue", "Oswald", sans-serif; font-weight: 400;
-    font-size: 132px; line-height: .86; letter-spacing: 2px; margin-top: 12px;
+    font-size: 116px; line-height: .86; letter-spacing: 2px; margin-top: 12px;
   }
   .otsikko h1 em { font-style: normal; color: var(--punainen); }
 
@@ -146,7 +146,12 @@ window.piirra = function (ottelu, asetukset) {
   const pv = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"][new Date(v, k - 1, p).getDay()];
   const kv = { koti: "Kotiottelu", vieras: "Vierasottelu" }[ottelu.koti_vieras];
   const aika = ottelu.aloitusaika ? `klo <b>${esc(ottelu.aloitusaika)}</b>` : "";
-  const tiedot = [`${pv} <b>${p}.${k}.${v}</b>`, aika, kv ? esc(kv) : ""].filter(Boolean).join("<br>");
+  const paikka = ottelu.paikka ? esc(ottelu.paikka) : (kv ? esc(kv) : "");
+  const tiedot = [`${pv} <b>${p}.${k}.${v}</b>`, aika, paikka].filter(Boolean).join("<br>");
+  // Kotijoukkue ensin
+  const salem = `<div class="joukkue">Salem Zealots</div>`;
+  const vast = `<div class="joukkue vastustaja">${esc(ottelu.vastustaja)}</div>`;
+  const parit = ottelu.koti_vieras === "vieras" ? [vast, salem] : [salem, vast];
 
   const logo = asetukset.logo
     ? `<div class="logo on-kuva"><img src="${esc(asetukset.logo)}" alt=""></div>`
@@ -163,9 +168,9 @@ window.piirra = function (ottelu, asetukset) {
       </div>
     </div>
     <div class="ottelu">
-      <div class="joukkue">Salem Zealots</div>
+      ${parit[0]}
       <div class="vs">VS</div>
-      <div class="joukkue vastustaja">${esc(ottelu.vastustaja)}</div>
+      ${parit[1]}
       <div class="tiedot">${tiedot}</div>
     </div>
     <div class="osio">

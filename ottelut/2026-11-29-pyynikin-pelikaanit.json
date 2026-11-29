@@ -1,7 +1,9 @@
 {
   "pvm": "2026-11-29",
   "vastustaja": "Pyynikin Pelikaanit",
-  "koti_vieras": null,
+  "koti_vieras": "vieras",
+  "aloitusaika": "20.30",
+  "paikka": "Nokian jäähalli",
   "tulos": null,
   "lahde": "tulospalvelu.leijonat.fi (kuvakaappaus kokoonpanosta)",
   "kokoonpano": {

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+  <!-- Salem Zealots -logo, stilisoitu versio. Fontit: Bebas Neue (Google Fonts). -->
+  <defs>
+    <clipPath id="ympyra"><circle cx="400" cy="220" r="196"/></clipPath>
+  </defs>
+  <!-- Ympyrä: valkoinen yläosa, harmaa alaosa, musta reuna -->
+  <g clip-path="url(#ympyra)">
+    <rect x="200" y="0" width="420" height="440" fill="#ffffff"/>
+    <rect x="200" y="292" width="420" height="160" fill="#6b6d70"/>
+  </g>
+  <circle cx="400" cy="220" r="196" fill="none" stroke="#0b0b0c" stroke-width="22"/>
+
+  <!-- Näsinneula -->
+  <g fill="#55585c" transform="translate(-44 0)">
+    <rect x="398" y="38" width="4" height="72" />
+    <rect x="395" y="76" width="10" height="12" rx="2"/>
+    <path d="M362 112 H438 L428 142 H372 Z"/>
+    <rect x="378" y="142" width="44" height="8"/>
+    <rect x="389" y="150" width="22" height="200"/>
+    <rect x="380" y="176" width="40" height="7"/>
+  </g>
+
+  <!-- Yläswoosh vasemmalle -->
+  <path d="M6 228 L230 150 L280 162 L254 196 L30 262 Z" fill="#d3121f" stroke="#0b0b0c" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tekstit -->
+  <g font-family="'Bebas Neue', 'Oswald', sans-serif" fill="#d3121f" stroke="#0b0b0c" stroke-linejoin="round" paint-order="stroke">
+    <text x="0" y="0" font-size="90" stroke-width="7" transform="translate(408 152) skewX(-12)">SALEM</text>
+    <text x="0" y="0" font-size="186" stroke-width="10" letter-spacing="2" transform="translate(40 318) skewX(-12)">ZEAL</text>
+    <text x="0" y="0" font-size="186" stroke-width="10" letter-spacing="2" transform="translate(372 318) skewX(-12)">OTS</text>
+  </g>
+
+  <!-- Alaswoosh -->
+  <path d="M8 384 L590 318 L548 346 L36 412 Z" fill="#d3121f" stroke="#0b0b0c" stroke-width="5" stroke-linejoin="round"/>
+</svg>
