@@ -10,3 +10,7 @@ Joukkueen tilastot ja markkinointimateriaali.
   - `puolustusparit` ja `aloittava_maalivahti`: pelinumeroina
   - `tulos`: `null` kunnes ottelu on pelattu, sitten esim. `{ "salem": 4, "vastustaja": 2 }`
   - `maalit` ja `pisteet`: täytetään ottelun jälkeen
+- `marketing/kokoonpano/` – ottelupäivän kokoonpanografiikka somea varten (1080x1350 PNG).
+  - Renderöinti: `node marketing/kokoonpano/render.js ottelut/<ottelu>.json` (vaatii Playwrightin)
+  - Kellonaika ja koti/vieras näkyvät, kun ottelutiedostoon lisätään `"aloitusaika": "19.30"` ja `"koti_vieras": "koti"` tai `"vieras"`
+  - Logo: tallenna `marketing/logo.png`, niin se korvaa paikkamerkin
