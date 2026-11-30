@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460">
+  <!-- Salem Zealots -maskotti: huppupäinen hahmo mailan kanssa. Stilisoitu oma piirros. -->
+  <defs>
+    <filter id="hehku" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="vaate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e01b28"/><stop offset="1" stop-color="#6e0710"/>
+    </linearGradient>
+    <linearGradient id="huppu" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2a2e"/><stop offset=".55" stop-color="#121214"/><stop offset="1" stop-color="#060607"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hartiat ja vartalo -->
+  <path d="M0 460 C12 390 50 340 110 322 L290 322 C350 340 388 390 400 460 Z" fill="url(#vaate)" stroke="#0b0b0c" stroke-width="5"/>
+  <path d="M30 460 C42 410 70 370 110 350" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <path d="M200 330 L200 460" stroke="#0b0b0c" stroke-width="5"/>
+  <path d="M170 330 L200 380 L230 330" fill="#0b0b0c"/>
+
+  <!-- Huppu -->
+  <path d="M200 26 C140 26 104 84 100 158 C96 226 92 288 66 338 C110 354 150 360 200 360 C250 360 290 354 334 338 C308 288 304 226 300 158 C296 84 260 26 200 26 Z"
+        fill="url(#huppu)" stroke="#0b0b0c" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Hupun korostusviivat -->
+  <path d="M170 44 C136 64 118 110 114 170 C110 240 104 296 84 334" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  
+  <path d="M286 130 C296 170 298 220 288 268" fill="none" stroke="#d3121f" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Kasvoaukko -->
+  <path d="M200 118 C158 122 136 168 136 218 C136 270 166 312 200 322 C234 312 264 270 264 218 C264 168 242 122 200 118 Z" fill="#d3121f"/>
+  <path d="M200 132 C166 136 148 174 148 220 C148 266 172 300 200 308 C228 300 252 266 252 220 C252 174 234 136 200 132 Z" fill="#050506"/>
+
+  <!-- Hehkuva merkki -->
+  <g fill="#ff2b36" filter="url(#hehku)">
+    <path d="M160 200 L196 214 L196 226 L164 214 Z"/>
+    <path d="M240 200 L204 214 L204 226 L236 214 Z"/>
+    <path d="M196 230 L204 230 L202 286 L198 286 Z"/>
+  </g>
+  <!-- Maila ja hanskat -->
+  <g transform="rotate(-30 200 400)">
+    <rect x="20" y="394" width="320" height="14" rx="4" fill="#c3c7cc" stroke="#0b0b0c" stroke-width="4"/>
+    <rect x="20" y="394" width="80" height="14" fill="#0b0b0c"/>
+    <path d="M336 394 L392 390 C404 390 410 400 408 410 L404 424 C400 432 388 432 384 424 L378 408 L336 408 Z" fill="#ffffff" stroke="#0b0b0c" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="70" y="384" width="44" height="34" rx="10" fill="#d3121f" stroke="#0b0b0c" stroke-width="4"/>
+    <rect x="200" y="384" width="44" height="34" rx="10" fill="#d3121f" stroke="#0b0b0c" stroke-width="4"/>
+  </g>
+</svg>
