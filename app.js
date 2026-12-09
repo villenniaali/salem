@@ -186,7 +186,8 @@
     // Kokonaislukujen päälle lisätyistä otteluista ei voi laskea koko kauden
     // joukkue- ja maalivahtitilastoja, joten niistä näytetään vain ottelulista.
     const onKokonaiset = Boolean(kausi.pelaajatilastot);
-    const tilanne = onKokonaiset && onOttelut ? pvm(ottelut.at(-1).pvm) : kausi.tilanne;
+    // Päättyneelle kaudelle (valmis: true) ei näytetä tilannepäivää.
+    const tilanne = kausi.valmis ? null : onKokonaiset && onOttelut ? pvm(ottelut.at(-1).pvm) : kausi.tilanne;
     document.getElementById("tilanne").textContent =
       kausi.kaikki ? `Talvisarjat ${tilanne}` : tilanne ? `Tilanne ${tilanne}` : "";
     for (const id of ["yhteenveto", "joukkue"]) naytaOsio(id, onOttelut && !onKokonaiset);

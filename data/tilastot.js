@@ -9,6 +9,7 @@
 //     Valinnaiset: kapteeni ("C" tai "A"), numero, pelipaikka.
 //     maalivahtitilastot: valmiit maalivahtien kokonaisluvut (ks. README).
 //     Kauden "tilanne" kertoo, minkä päivän tilanteesta luvut ovat.
+//     valmis: true = kausi on päättynyt ja luvut täydelliset (tilannetta ei näytetä).
 //  2. pelaajat + ottelut: ottelukohtaiset tiedot, joista lasketaan myös
 //     joukkue- ja maalivahtitilastot sekä otteluluettelo.
 
@@ -456,7 +457,8 @@ window.TILASTOT = {
     },
     {
       nimi: "Talvisarja 2024–25",
-      tilanne: "10.1.2025",
+      // Kokonaisluvut 10.1.2025 asti; loput ottelut alla. Kausi on täydellinen.
+      valmis: true,
       pelaajatilastot: [
         { nimi: "Kalle Koivusalo", O: 13, M: 4, S: 10, J: 9 },
         { nimi: "Kimmo Hyvärinen", O: 9, M: 7, S: 6, J: 3 },

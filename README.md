@@ -44,6 +44,9 @@ Maalivahdin syötöt voi lisätä kenttään `S`.
 Kausi jätetään all-time-tilastosta pois kentällä `allTime: false`
 (näin on tehty kevätsarjalle).
 
+Kun kausi on päättynyt ja luvut ovat täydelliset, kenttä `valmis: true`
+piilottaa tilannepäivän.
+
 Kokonaislukujen jälkeen pelatut ottelut voi lisätä samalle kaudelle
 `pelaajat`- ja `ottelut`-listoina (ks. alla). Ne lasketaan kokonaislukujen
 päälle; pelaajat yhdistetään nimellä. Joukkue- ja maalivahtitilastoja ei
