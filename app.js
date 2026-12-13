@@ -5,16 +5,17 @@
 
   const data = window.TILASTOT;
 
-  // Pisteet: voitto 3, jatkoaikavoitto 2, jatkoaikatappio 1, tappio 0.
+  // Pisteet: voitto 3, jatkoaikavoitto 2, jatkoaikatappio 1, tasapeli 1, tappio 0.
   function otteluTulos(o) {
+    if (!o.jatkoaika && o.omat === o.vastustajan) return "TP";
     const voitto = o.omat > o.vastustajan;
     if (o.jatkoaika) return voitto ? "JV" : "JH";
     return voitto ? "V" : "H";
   }
-  const SARJAPISTEET = { V: 3, JV: 2, JH: 1, H: 0 };
+  const SARJAPISTEET = { V: 3, JV: 2, JH: 1, TP: 1, H: 0 };
 
   function laskeJoukkue(ottelut) {
-    const t = { O: 0, V: 0, JV: 0, JH: 0, H: 0, TM: 0, PM: 0, P: 0 };
+    const t = { O: 0, V: 0, JV: 0, JH: 0, TP: 0, H: 0, TM: 0, PM: 0, P: 0 };
     for (const o of ottelut) {
       const r = otteluTulos(o);
       t.O++;
@@ -224,6 +225,7 @@
     const kortit = [
       ["Ottelut", t.O],
       ["Voitot", t.V + t.JV],
+      ...(t.TP ? [["Tasapelit", t.TP]] : []),
       ["Tappiot", t.H + t.JH],
       ["Maalit", `${t.TM}–${t.PM}`],
       ["Sarjapisteet", t.P],
@@ -238,12 +240,13 @@
       { otsikko: "V", selite: "Voitot", luku: true, arvo: (r) => r.V },
       { otsikko: "JV", selite: "Jatkoaikavoitot", luku: true, arvo: (r) => r.JV },
       { otsikko: "JH", selite: "Jatkoaikahäviöt", luku: true, arvo: (r) => r.JH },
+      t.TP > 0 && { otsikko: "TP", selite: "Tasapelit", luku: true, arvo: (r) => r.TP },
       { otsikko: "H", selite: "Häviöt", luku: true, arvo: (r) => r.H },
       { otsikko: "TM", selite: "Tehdyt maalit", luku: true, arvo: (r) => r.TM },
       { otsikko: "PM", selite: "Päästetyt maalit", luku: true, arvo: (r) => r.PM },
       { otsikko: "+/-", selite: "Maaliero", luku: true, arvo: (r) => (r.TM - r.PM > 0 ? "+" : "") + (r.TM - r.PM) },
       { otsikko: "P", selite: "Sarjapisteet", luku: true, arvo: (r) => r.P },
-    ], [t]));
+    ].filter(Boolean), [t]));
 
     const mv = laskeMaalivahdit(pelaajat, ottelut);
     const onTorjunnat = mv.some((r) => r.T != null);

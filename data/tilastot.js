@@ -196,6 +196,24 @@ window.TILASTOT = {
           jaahyt: [{ pelaaja: "saku", min: 3 }, { pelaaja: "rantala", min: 3 }, { pelaaja: "helmut", min: 3 }, { pelaaja: "sainio", min: 3 }, { pelaaja: "henri", min: 3 }],
           maalivahdit: [{ pelaaja: "pekko", torjunnat: 31, paastetyt: 5 }],
         },
+        {
+          pvm: "2026-12-13",
+          vastustaja: "Jatkoaika",
+          koti: true,
+          omat: 4,
+          vastustajan: 4,
+          jatkoaika: false,
+          // Tesoma 2, ott.nr 2731000. Tasapeli, ei jatkoaikaa.
+          pelanneet: ["pekko", "roni", "kalle", "erik", "rantala", "korppi", "chris", "sainio", "veeti", "henri", "saku", "kimmo", "aapo", "vine"],
+          maalit: [
+            { maali: "roni", syotot: ["sainio"] },
+            { maali: "sainio", syotot: ["roni", "kalle"] },
+            { maali: "rantala", syotot: ["kimmo", "korppi"] },
+            { maali: "sainio", syotot: ["kalle"] }, // yv
+          ],
+          jaahyt: [{ pelaaja: "chris", min: 3 }],
+          maalivahdit: [{ pelaaja: "pekko", torjunnat: 12, paastetyt: 4 }],
+        },
       ],
     },
     {
