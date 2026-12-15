@@ -91,7 +91,10 @@ Jos pöytäkirjassa syötöt on merkitty vain pelaajittain, jätä maalien
 Viimeisin ottelu -sivulle (P235) voi lisätä ottelulle paikan ja maaliajat,
 jolloin maalit näytetään aikajärjestyksessä tilanteineen:
 `paikka: "Tesoma 2"`, maaleihin `aika: "03:35"` (ja tarvittaessa `erikois: "YV"`)
-sekä `vastustajanMaalit: [{ aika: "04:29" }, { aika: "21:51", erikois: "AV" }]`.
+sekä `vastustajanMaalit: [{ aika: "04:29", maali: "Nimi", syotot: ["Nimi"] }]`.
+Jäähyihin voi lisätä `aika` ja `syy` (esim. "KAM"), vastustajan jäähyt kenttään
+`vastustajanJaahyt: [{ aika: "28:09", pelaaja: "Nimi", min: 3, syy: "POI" }]`
+ja vastustajan maalivahdin `vastustajanMaalivahti: { nimi: "Nimi", torjunnat: 43 }`.
 
 Jos ottelutiedoissa viitataan pelinumeroon, jota ei ole `pelaajat`-listassa,
 sivulle tulee virheilmoitus.

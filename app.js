@@ -381,19 +381,33 @@
       m.omat ? me++ : he++;
       const tilanne = omatAjoin && vierasAjoin ? (koti ? `${me}-${he}` : `${he}-${me}`) : "";
       const aika = m.aika ? m.aika.replace(":", ".") : "";
-      const teksti = m.omat
-        ? nimi(m.maali) + (m.syotot.length ? ` (${m.syotot.map(nimi).join(", ")})` : "")
-        : o.vastustaja;
+      const tekija = m.omat ? nimi(m.maali) : m.maali ?? o.vastustaja;
+      const syottajat = (m.syotot || []).map(m.omat ? nimi : (x) => x);
+      const teksti = tekija + (syottajat.length ? ` (${syottajat.join(", ")})` : "");
       return rivi("vo-maali" + (m.omat ? "" : " vo-vieras"),
         el("span", { class: "vo-aika" }, aika),
         el("span", { class: "vo-tilanne" }, tilanne),
         el("span", { class: "vo-tekija" }, teksti + (m.erikois ? " " + m.erikois : "")));
     });
 
-    const jaahyt = new Map();
-    for (const j of o.jaahyt) jaahyt.set(j.pelaaja, (jaahyt.get(j.pelaaja) || 0) + j.min);
-    const mv = o.maalivahdit.map((m) =>
-      nimi(m.pelaaja) + (m.torjunnat != null ? ` ${m.torjunnat} torjuntaa` : "") + `, ${m.paastetyt} päästettyä`);
+    // Jäähyt molemmilta joukkueilta aikajärjestyksessä, jos ajat on kirjattu.
+    const SYYT = { EST: "estäminen", POI: "poikittainen maila", KAM: "kampitus", KOU: "koukkaaminen",
+      HUI: "huitominen", JR: "joukkuerangaistus" };
+    const jaahyt = [
+      ...o.jaahyt.map((j) => ({ ...j, omat: true, kuka: nimi(j.pelaaja) })),
+      ...(o.vastustajanJaahyt || []).map((j) => ({ ...j, omat: false, kuka: j.pelaaja ?? o.vastustaja })),
+    ];
+    if (jaahyt.every((j) => j.aika)) jaahyt.sort((a, b) => a.aika.localeCompare(b.aika));
+    const jaahyRivit = jaahyt.map((j) => rivi("vo-maali" + (j.omat ? "" : " vo-vieras"),
+      el("span", { class: "vo-aika" }, j.aika ? j.aika.replace(":", ".") : ""),
+      el("span", { class: "vo-tilanne" }, j.min + " min"),
+      el("span", { class: "vo-tekija" }, j.kuka + (j.syy ? `, ${SYYT[j.syy] ?? j.syy}` : "") + (j.kumoutui ? " (kumoutui)" : ""))));
+
+    const mv = o.maalivahdit.map((m) => rivi("",
+      nimi(m.pelaaja) + (m.torjunnat != null ? ` ${m.torjunnat} torjuntaa` : "") + `, ${m.paastetyt} päästettyä`));
+    const vmv = o.vastustajanMaalivahti;
+    if (vmv) mv.push(rivi("vo-vieras-rivi",
+      vmv.nimi + (vmv.torjunnat != null ? ` ${vmv.torjunnat} torjuntaa` : "") + `, ${o.omat} päästettyä`));
 
     document.getElementById("viimeisin").replaceChildren(
       rivi("vo-otsikko", "VIIMEISIN OTTELU"),
@@ -404,10 +418,10 @@
       rivi("vo-ratkaisu", { V: "Voitto", JV: "Jatkoaikavoitto", JH: "Jatkoaikatappio", TP: "Tasapeli", H: "Tappio" }[otteluTulos(o)]),
       el("h2", {}, omatAjoin && vierasAjoin ? "Maalit" : "Salemin maalit"),
       ...(maaliRivit.length ? maaliRivit : [rivi("vo-tyhja", "Ei maaleja")]),
-      el("h2", {}, "Maalivahti"),
-      ...mv.map((t) => rivi("", t)),
+      el("h2", {}, vmv ? "Maalivahdit" : "Maalivahti"),
+      ...mv,
       el("h2", {}, "Jäähyt"),
-      rivi("", [...jaahyt].map(([a, min]) => `${nimi(a)} ${min} min`).join(", ") || "Ei jäähyjä"),
+      ...(jaahyRivit.length ? jaahyRivit : [rivi("", "Ei jäähyjä")]),
       el("h2", {}, "Kokoonpano"),
       rivi("vo-kokoonpano", o.pelanneet.map(nimi).join(", ")),
     );

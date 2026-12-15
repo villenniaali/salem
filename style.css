@@ -120,6 +120,7 @@ tbody tr:nth-child(even) td { color: var(--vihrea); }
 .vo-aika { color: var(--syaani); text-align: right; }
 .vo-tilanne { color: var(--keltainen); }
 .vo-vieras .vo-tekija { color: var(--punainen); }
+.vo-vieras-rivi { color: var(--punainen); }
 .vo-kokoonpano { color: var(--teksti); }
 
 nav.fastext {
