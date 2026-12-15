@@ -105,6 +105,23 @@ tbody tr:nth-child(even) td { color: var(--vihrea); }
 .rivita { white-space: normal; min-width: 200px; }
 .luku { text-align: right; font-variant-numeric: tabular-nums; }
 
+/* Viimeisin ottelu (P235) */
+.vo-otsikko { color: var(--syaani); text-transform: uppercase; margin-top: 16px; }
+.vo-pvm { color: var(--syaani); }
+.vo-tulos {
+  display: flex; justify-content: space-between; gap: 12px;
+  margin-top: 10px; padding: 2px 8px;
+  background: var(--sininen); color: var(--keltainen);
+  font-size: 1.5em; text-transform: uppercase;
+}
+.vo-luku { white-space: nowrap; }
+.vo-ratkaisu { color: var(--vihrea); margin-top: 4px; }
+.vo-maali { display: grid; grid-template-columns: 3.2em 3em 1fr; gap: 0 8px; }
+.vo-aika { color: var(--syaani); text-align: right; }
+.vo-tilanne { color: var(--keltainen); }
+.vo-vieras .vo-tekija { color: var(--punainen); }
+.vo-kokoonpano { color: var(--teksti); }
+
 nav.fastext {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

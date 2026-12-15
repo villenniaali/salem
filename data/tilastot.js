@@ -203,13 +203,20 @@ window.TILASTOT = {
           omat: 4,
           vastustajan: 4,
           jatkoaika: false,
-          // Tesoma 2, ott.nr 2731000. Tasapeli, ei jatkoaikaa.
+          // Ott.nr 2731000. Tasapeli, ei jatkoaikaa.
+          paikka: "Tesoma 2",
           pelanneet: ["pekko", "roni", "kalle", "erik", "rantala", "korppi", "chris", "sainio", "veeti", "henri", "saku", "kimmo", "aapo", "vine"],
           maalit: [
-            { maali: "roni", syotot: ["sainio"] },
-            { maali: "sainio", syotot: ["roni", "kalle"] },
-            { maali: "rantala", syotot: ["kimmo", "korppi"] },
-            { maali: "sainio", syotot: ["kalle"] }, // yv
+            { aika: "03:35", maali: "roni", syotot: ["sainio"] },
+            { aika: "11:46", maali: "sainio", syotot: ["roni", "kalle"] },
+            { aika: "27:30", maali: "rantala", syotot: ["kimmo", "korppi"] },
+            { aika: "29:51", maali: "sainio", syotot: ["kalle"], erikois: "YV" },
+          ],
+          vastustajanMaalit: [
+            { aika: "04:29" },
+            { aika: "10:23" },
+            { aika: "21:51", erikois: "AV" },
+            { aika: "42:03", erikois: "AV" },
           ],
           jaahyt: [{ pelaaja: "chris", min: 3 }],
           maalivahdit: [{ pelaaja: "pekko", torjunnat: 12, paastetyt: 4 }],

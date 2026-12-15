@@ -194,6 +194,8 @@
     for (const id of ["yhteenveto", "joukkue"]) naytaOsio(id, onOttelut && !onKokonaiset);
     naytaOsio("maalivahdit", Boolean(kausi.maalivahtitilastot) || (onOttelut && !onKokonaiset));
     naytaOsio("ottelut", onOttelut);
+    naytaOsio("porssi", true);
+    naytaOsio("viimeisin", false);
     if (kausi.maalivahtitilastot) piirraMaalivahtitilastot(kausi.maalivahtitilastot);
 
     const pisteet = pistejarjestys(kaudenPelaajat(kausi));
@@ -304,28 +306,36 @@
     const valinta = document.getElementById("kausi");
     valinta.replaceChildren(
       ...data.kaudet.map((k, i) => el("option", { value: i }, k.nimi)),
-      el("option", { value: "kaikki" }, "Talvisarjat yhteensä (all-time)"));
+      el("option", { value: "kaikki" }, "Talvisarjat yhteensä (all-time)"),
+      el("option", { value: "viimeisin" }, "Viimeisin ottelu"));
     valinta.disabled = data.kaudet.length < 2;
     valinta.onchange = () => {
-      naytaKausi(valinta.value === "kaikki" ? kaikkiKaudet() : data.kaudet[valinta.value]);
+      if (valinta.value === "viimeisin") naytaViimeisin();
+      else naytaKausi(valinta.value === "kaikki" ? kaikkiKaudet() : data.kaudet[valinta.value]);
       asetaSivu(valinta.value);
     };
     naytaKausi(data.kaudet[0]);
     asetaSivu("0");
 
-    // Teksti-tv: all-time-pikavalinta ja kello.
-    document.getElementById("ttx-kaikki").onclick = (e) => {
-      e.preventDefault();
-      valinta.value = "kaikki";
-      valinta.onchange();
-    };
+    // Teksti-tv: värilliset pikavalinnat vaihtavat sivua ja vierittävät kohtaan.
+    for (const a of document.querySelectorAll("nav.fastext a[data-sivu]")) {
+      a.onclick = (e) => {
+        e.preventDefault();
+        if (valinta.value !== a.dataset.sivu) {
+          valinta.value = a.dataset.sivu;
+          valinta.onchange();
+        }
+        document.querySelector(a.getAttribute("href"))?.scrollIntoView();
+      };
+    }
     paivitaKello();
     setInterval(paivitaKello, 1000);
   }
 
-  // Teksti-tv-sivunumero: uusin kausi 201, sitä vanhemmat 202, 203…, all-time 200.
+  // Teksti-tv-sivunumero: uusin kausi 201, sitä vanhemmat 202, 203…,
+  // all-time 200 ja viimeisin ottelu 235.
   function asetaSivu(arvo) {
-    const sivu = arvo === "kaikki" ? 200 : 201 + Number(arvo);
+    const sivu = arvo === "kaikki" ? 200 : arvo === "viimeisin" ? 235 : 201 + Number(arvo);
     document.getElementById("ttx-sivu").textContent = "P" + sivu;
   }
 
@@ -335,6 +345,72 @@
     const kaksi = (n) => String(n).padStart(2, "0");
     document.getElementById("ttx-aika").textContent =
       `${pv} ${nyt.getDate()}.${nyt.getMonth() + 1}. ${kaksi(nyt.getHours())}:${kaksi(nyt.getMinutes())}:${kaksi(nyt.getSeconds())}`;
+  }
+
+  // Viimeisin ottelu: uusin ottelu kaudelta, jolla on ottelutietoja.
+  function naytaViimeisin() {
+    document.getElementById("virhe").textContent = "";
+    const kausi = data.kaudet.find((k) => k.ottelut?.length);
+    for (const id of ["yhteenveto", "joukkue", "porssi", "maalivahdit", "ottelut"]) naytaOsio(id, false);
+    naytaOsio("viimeisin", true);
+    document.getElementById("tilanne").textContent = "";
+    if (!kausi) return;
+    const o = [...kausi.ottelut].sort((a, b) => a.pvm.localeCompare(b.pvm)).at(-1);
+    const pelaajat = kausi.pelaajat || [];
+    const nimi = (a) => pelaajat.find((p) => avain(p) === a)?.nimi ?? "#" + a;
+    document.title = `${data.joukkue} – viimeisin ottelu`;
+
+    const [v, k, p] = o.pvm.split("-").map(Number);
+    const viikonpaiva = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"][new Date(v, k - 1, p).getDay()];
+    const koti = o.koti !== false;
+    const joukkueet = koti ? [data.joukkue, o.vastustaja] : [o.vastustaja, data.joukkue];
+    const tulos = koti ? `${o.omat}-${o.vastustajan}` : `${o.vastustajan}-${o.omat}`;
+    const lisa = o.jatkoaika ? " ja" : "";
+    const rivi = (luokka, ...lapset) => el("div", { class: luokka }, ...lapset);
+
+    // Maalit aikajärjestyksessä tilanteineen, jos ajat on kirjattu; muuten vain omat maalit.
+    const omatAjoin = o.maalit.every((m) => m.aika);
+    const vierasAjoin = (o.vastustajanMaalit || []).length === o.vastustajan;
+    const tapahtumat = [
+      ...o.maalit.map((m) => ({ ...m, omat: true })),
+      ...(omatAjoin && vierasAjoin ? o.vastustajanMaalit.map((m) => ({ ...m, omat: false })) : []),
+    ];
+    if (omatAjoin && vierasAjoin) tapahtumat.sort((a, b) => a.aika.localeCompare(b.aika));
+    let me = 0, he = 0;
+    const maaliRivit = tapahtumat.map((m) => {
+      m.omat ? me++ : he++;
+      const tilanne = omatAjoin && vierasAjoin ? (koti ? `${me}-${he}` : `${he}-${me}`) : "";
+      const aika = m.aika ? m.aika.replace(":", ".") : "";
+      const teksti = m.omat
+        ? nimi(m.maali) + (m.syotot.length ? ` (${m.syotot.map(nimi).join(", ")})` : "")
+        : o.vastustaja;
+      return rivi("vo-maali" + (m.omat ? "" : " vo-vieras"),
+        el("span", { class: "vo-aika" }, aika),
+        el("span", { class: "vo-tilanne" }, tilanne),
+        el("span", { class: "vo-tekija" }, teksti + (m.erikois ? " " + m.erikois : "")));
+    });
+
+    const jaahyt = new Map();
+    for (const j of o.jaahyt) jaahyt.set(j.pelaaja, (jaahyt.get(j.pelaaja) || 0) + j.min);
+    const mv = o.maalivahdit.map((m) =>
+      nimi(m.pelaaja) + (m.torjunnat != null ? ` ${m.torjunnat} torjuntaa` : "") + `, ${m.paastetyt} päästettyä`);
+
+    document.getElementById("viimeisin").replaceChildren(
+      rivi("vo-otsikko", "VIIMEISIN OTTELU"),
+      rivi("vo-pvm", [`${viikonpaiva} ${p}.${k}.${v}`, o.paikka, kausi.nimi].filter(Boolean).join(" · ")),
+      rivi("vo-tulos",
+        el("span", {}, `${joukkueet[0]} - ${joukkueet[1]}`),
+        el("span", { class: "vo-luku" }, tulos + lisa)),
+      rivi("vo-ratkaisu", { V: "Voitto", JV: "Jatkoaikavoitto", JH: "Jatkoaikatappio", TP: "Tasapeli", H: "Tappio" }[otteluTulos(o)]),
+      el("h2", {}, omatAjoin && vierasAjoin ? "Maalit" : "Salemin maalit"),
+      ...(maaliRivit.length ? maaliRivit : [rivi("vo-tyhja", "Ei maaleja")]),
+      el("h2", {}, "Maalivahti"),
+      ...mv.map((t) => rivi("", t)),
+      el("h2", {}, "Jäähyt"),
+      rivi("", [...jaahyt].map(([a, min]) => `${nimi(a)} ${min} min`).join(", ") || "Ei jäähyjä"),
+      el("h2", {}, "Kokoonpano"),
+      rivi("vo-kokoonpano", o.pelanneet.map(nimi).join(", ")),
+    );
   }
 
   function naytaKausi(kausi) {

@@ -25,8 +25,10 @@
     <h2 data-osio="joukkue">Joukkue</h2>
     <section id="joukkue" data-osio="joukkue"></section>
 
-    <h2 id="porssi">Pistepörssi</h2>
-    <section id="pelaajat"></section>
+    <h2 id="porssi" data-osio="porssi">Pistepörssi</h2>
+    <section id="pelaajat" data-osio="porssi"></section>
+
+    <section id="viimeisin" data-osio="viimeisin" hidden></section>
 
     <h2 data-osio="maalivahdit">Maalivahdit</h2>
     <section id="maalivahdit" data-osio="maalivahdit"></section>
@@ -35,10 +37,10 @@
     <section id="ottelut" data-osio="ottelut"></section>
   </main>
   <nav class="fastext" aria-label="Pikavalinnat">
-    <a href="#pelaajat" class="punainen">Pörssi</a>
-    <a href="#ottelut" class="vihrea">Ottelut</a>
-    <a href="#maalivahdit" class="keltainen">Maalivahdit</a>
-    <a href="#" id="ttx-kaikki" class="syaani">All-time</a>
+    <a href="#viimeisin" data-sivu="viimeisin" class="punainen">Viim. ottelu</a>
+    <a href="#porssi" data-sivu="0" class="vihrea">Pörssi</a>
+    <a href="#ottelut" data-sivu="0" class="keltainen">Ottelut</a>
+    <a href="#porssi" data-sivu="kaikki" class="syaani">All-time</a>
   </nav>
   <footer>
     O = ottelut, M = maalit, S = syötöt, P = pisteet, J = jäähyminuutit,
