@@ -1,96 +1,126 @@
+/* Teksti-tv-tyylinen ulkoasu: musta tausta, kirkkaat perusvärit, kiinteälevyinen fontti. */
 :root {
-  --tausta: #f5f6f8;
-  --pinta: #ffffff;
-  --teksti: #1b1f24;
-  --himmea: #5f6873;
-  --raja: #dde1e6;
-  --korostus: #7a1020;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --tausta: #111418;
-    --pinta: #1b2027;
-    --teksti: #e8ebef;
-    --himmea: #9aa4af;
-    --raja: #2e353e;
-    --korostus: #e0566b;
-  }
+  --tausta: #000000;
+  --pinta: #000000;
+  --teksti: #ffffff;
+  --himmea: #00ffff;      /* syaani */
+  --raja: #000000;
+  --korostus: #ffff00;    /* keltainen */
+  --sininen: #0000ff;
+  --punainen: #ff0000;
+  --vihrea: #00ff00;
+  --keltainen: #ffff00;
+  --syaani: #00ffff;
+  --magenta: #ff00ff;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 22px;
   background: var(--tausta);
   color: var(--teksti);
-  line-height: 1.4;
+  line-height: 1.1;
 }
 
-header, main, footer {
+.ttx-ylarivi, header, main, nav.fastext, footer {
   max-width: 960px;
   margin: 0 auto;
   padding: 0 16px;
 }
 
-header { padding-top: 32px; }
-h1 { margin: 0; color: var(--korostus); }
-#kausi {
-  margin-top: 8px;
-  font: inherit;
-  color: var(--teksti);
-  background: var(--pinta);
-  border: 1px solid var(--raja);
-  border-radius: 6px;
-  padding: 4px 8px;
+.ttx-ylarivi {
+  display: flex;
+  gap: 12px;
+  padding-top: 12px;
+  white-space: nowrap;
 }
-#kausi:disabled { appearance: none; background: none; border-color: transparent; padding-left: 0; color: var(--himmea); opacity: 1; }
-#tilanne { margin-left: 8px; color: var(--himmea); font-size: 0.9rem; }
+#ttx-sivu { color: var(--teksti); }
+.ttx-nimi { color: var(--keltainen); flex: 1; }
+#ttx-aika { color: var(--keltainen); font-variant-numeric: tabular-nums; }
+
+header { padding-top: 10px; }
+h1 {
+  margin: 0;
+  padding: 2px 10px;
+  background: var(--sininen);
+  color: var(--keltainen);
+  font-size: 2.2rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#kausi {
+  margin-top: 10px;
+  font: inherit;
+  color: var(--keltainen);
+  background: var(--tausta);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#kausi:disabled { appearance: none; color: var(--keltainen); opacity: 1; }
+#tilanne { margin-left: 12px; color: var(--syaani); }
 [hidden] { display: none !important; }
-h2 { margin: 32px 0 12px; font-size: 1.15rem; }
+
+h2 {
+  margin: 24px 0 6px;
+  font-size: 1.15em;
+  font-weight: normal;
+  color: var(--syaani);
+  text-transform: uppercase;
+}
 
 .virhe:empty { display: none; }
-.virhe { color: #c62828; font-weight: 600; }
+.virhe { color: var(--punainen); }
 
 .kortit {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 12px;
-  margin-top: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0 16px;
+  margin-top: 16px;
 }
-.kortti {
-  background: var(--pinta);
-  border: 1px solid var(--raja);
-  border-radius: 8px;
-  padding: 14px 16px;
-}
-.kortti-arvo { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.kortti-otsikko { color: var(--himmea); font-size: 0.85rem; }
+.kortti { padding: 4px 0; }
+.kortti-arvo { font-size: 2rem; color: var(--keltainen); font-variant-numeric: tabular-nums; }
+.kortti-otsikko { color: var(--syaani); }
 
-.taulukko-kehys {
-  overflow-x: auto;
-  background: var(--pinta);
-  border: 1px solid var(--raja);
-  border-radius: 8px;
-}
-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-th, td { padding: 8px 10px; text-align: left; white-space: nowrap; }
+.taulukko-kehys { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0 8px 0 0; text-align: left; white-space: nowrap; }
 th {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--himmea);
-  border-bottom: 1px solid var(--raja);
+  font-weight: normal;
+  color: var(--syaani);
   cursor: help;
 }
-tbody tr + tr td { border-top: 1px solid var(--raja); }
+td { color: var(--teksti); }
+/* Pisteet keltaisella, kuten tulostaulukoissa. */
+#pelaajat td:nth-last-child(5), #joukkue td:last-child { color: var(--keltainen); }
+tbody tr:nth-child(even) td { color: var(--vihrea); }
+#pelaajat tbody tr:nth-child(even) td:nth-last-child(5) { color: var(--keltainen); }
 .rivita { white-space: normal; min-width: 200px; }
 .luku { text-align: right; font-variant-numeric: tabular-nums; }
 
+nav.fastext {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 28px;
+}
+nav.fastext a { text-decoration: none; }
+nav.fastext a:hover, nav.fastext a:focus-visible { text-decoration: underline; }
+.punainen { color: var(--punainen); }
+.vihrea { color: var(--vihrea); }
+.keltainen { color: var(--keltainen); }
+.syaani { color: var(--syaani); }
+
 footer {
-  margin-top: 32px;
-  padding-bottom: 32px;
-  color: var(--himmea);
-  font-size: 0.85rem;
+  margin-top: 16px;
+  padding-bottom: 24px;
+  color: var(--syaani);
+  font-size: 0.85em;
 }

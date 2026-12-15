@@ -306,9 +306,35 @@
       ...data.kaudet.map((k, i) => el("option", { value: i }, k.nimi)),
       el("option", { value: "kaikki" }, "Talvisarjat yhteensä (all-time)"));
     valinta.disabled = data.kaudet.length < 2;
-    valinta.onchange = () =>
+    valinta.onchange = () => {
       naytaKausi(valinta.value === "kaikki" ? kaikkiKaudet() : data.kaudet[valinta.value]);
+      asetaSivu(valinta.value);
+    };
     naytaKausi(data.kaudet[0]);
+    asetaSivu("0");
+
+    // Teksti-tv: all-time-pikavalinta ja kello.
+    document.getElementById("ttx-kaikki").onclick = (e) => {
+      e.preventDefault();
+      valinta.value = "kaikki";
+      valinta.onchange();
+    };
+    paivitaKello();
+    setInterval(paivitaKello, 1000);
+  }
+
+  // Teksti-tv-sivunumero: uusin kausi 201, sitä vanhemmat 202, 203…, all-time 200.
+  function asetaSivu(arvo) {
+    const sivu = arvo === "kaikki" ? 200 : 201 + Number(arvo);
+    document.getElementById("ttx-sivu").textContent = "P" + sivu;
+  }
+
+  function paivitaKello() {
+    const nyt = new Date();
+    const pv = ["su", "ma", "ti", "ke", "to", "pe", "la"][nyt.getDay()];
+    const kaksi = (n) => String(n).padStart(2, "0");
+    document.getElementById("ttx-aika").textContent =
+      `${pv} ${nyt.getDate()}.${nyt.getMonth() + 1}. ${kaksi(nyt.getHours())}:${kaksi(nyt.getMinutes())}:${kaksi(nyt.getSeconds())}`;
   }
 
   function naytaKausi(kausi) {
