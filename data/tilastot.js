@@ -205,6 +205,8 @@ window.TILASTOT = {
           jatkoaika: false,
           // Ott.nr 2731000. Tasapeli, ei jatkoaikaa.
           paikka: "Tesoma 2",
+          yleiso: 1,
+          erat: [[4, 3], [0, 1]], // omat–vastustajan erittäin
           pelanneet: ["pekko", "roni", "kalle", "erik", "rantala", "korppi", "chris", "sainio", "veeti", "henri", "saku", "kimmo", "aapo", "vine"],
           maalit: [
             { aika: "03:35", maali: "roni", syotot: ["sainio"] },
@@ -227,8 +229,8 @@ window.TILASTOT = {
             { aika: "41:13", pelaaja: "Juho Mäntylä", min: 3, syy: "KAM" },
             { aika: "47:55", pelaaja: "Jarno Lias", min: 3, syy: "KOU" },
           ],
-          maalivahdit: [{ pelaaja: "pekko", torjunnat: 12, paastetyt: 4 }],
-          vastustajanMaalivahti: { nimi: "Ville Vähäsalo", torjunnat: 43 },
+          maalivahdit: [{ pelaaja: "pekko", torjunnat: 12, paastetyt: 4, erat: [9, 3] }],
+          vastustajanMaalivahti: { nimi: "Ville Vähäsalo", torjunnat: 43, erat: [27, 16] },
         },
       ],
     },

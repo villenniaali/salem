@@ -347,83 +347,111 @@
       `${pv} ${nyt.getDate()}.${nyt.getMonth() + 1}. ${kaksi(nyt.getHours())}:${kaksi(nyt.getMinutes())}:${kaksi(nyt.getSeconds())}`;
   }
 
-  // Viimeisin ottelu: uusin ottelu kaudelta, jolla on ottelutietoja.
-  function naytaViimeisin() {
+  // P235 Viimeisin ottelu teksti-tv-tyyliin. Alasivut 1/N selaavat kauden otteluita
+  // uusimmasta vanhimpaan. Kotijoukkue vihreällä, vierasjoukkue syaanilla.
+  let alasivu = 0;
+  const SYYT = { EST: "estäminen", POI: "poik. maila", KAM: "kampitus", KOU: "koukkaaminen",
+    HUI: "huitominen", JR: "joukkuerang." };
+  const sukunimi = (n) => n.split(" ").slice(1).join(" ") || n;
+
+  function naytaViimeisin(uusiAlasivu = 0) {
     document.getElementById("virhe").textContent = "";
-    const kausi = data.kaudet.find((k) => k.ottelut?.length);
     for (const id of ["yhteenveto", "joukkue", "porssi", "maalivahdit", "ottelut"]) naytaOsio(id, false);
     naytaOsio("viimeisin", true);
     document.getElementById("tilanne").textContent = "";
+    document.title = `${data.joukkue} – viimeisin ottelu`;
+    const kausi = data.kaudet.find((k) => k.ottelut?.length);
     if (!kausi) return;
-    const o = [...kausi.ottelut].sort((a, b) => a.pvm.localeCompare(b.pvm)).at(-1);
+    const ottelut = [...kausi.ottelut].sort((a, b) => b.pvm.localeCompare(a.pvm));
+    alasivu = Math.min(Math.max(uusiAlasivu, 0), ottelut.length - 1);
+    const o = ottelut[alasivu];
     const pelaajat = kausi.pelaajat || [];
     const nimi = (a) => pelaajat.find((p) => avain(p) === a)?.nimi ?? "#" + a;
-    document.title = `${data.joukkue} – viimeisin ottelu`;
-
-    const [v, k, p] = o.pvm.split("-").map(Number);
-    const viikonpaiva = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"][new Date(v, k - 1, p).getDay()];
     const koti = o.koti !== false;
-    const joukkueet = koti ? [data.joukkue, o.vastustaja] : [o.vastustaja, data.joukkue];
-    const tulos = koti ? `${o.omat}-${o.vastustajan}` : `${o.vastustajan}-${o.omat}`;
-    const lisa = o.jatkoaika ? " ja" : "";
-    const rivi = (luokka, ...lapset) => el("div", { class: luokka }, ...lapset);
+    const vari = (omat) => (omat === koti ? "ttx-koti" : "ttx-vieras");
+    const rivi = (luokka, ...lapset) => el("div", { class: "ttx-r " + luokka }, ...lapset);
+    const sarake = (luokka, teksti) => el("span", { class: luokka }, teksti);
+    const aika = (a) => (a ? a.replace(":", ".") : "");
+    const [v, k, p] = o.pvm.split("-").map(Number);
 
-    // Maalit aikajärjestyksessä tilanteineen, jos ajat on kirjattu; muuten vain omat maalit.
-    const omatAjoin = o.maalit.every((m) => m.aika);
-    const vierasAjoin = (o.vastustajanMaalit || []).length === o.vastustajan;
-    const tapahtumat = [
-      ...o.maalit.map((m) => ({ ...m, omat: true })),
-      ...(omatAjoin && vierasAjoin ? o.vastustajanMaalit.map((m) => ({ ...m, omat: false })) : []),
+    // Tulos ja erät kotijoukkue ensin.
+    const kotiEka = (me, he) => (koti ? `${me}-${he}` : `${he}-${me}`);
+    const erat = o.erat ? ` (${o.erat.map(([me, he]) => kotiEka(me, he)).join(",")})` : "";
+    const joukkueet = koti ? [data.joukkue, o.vastustaja] : [o.vastustaja, data.joukkue];
+
+    // Maalit aikajärjestyksessä tilanteineen, jos ajat on kirjattu.
+    const ajoin = o.maalit.every((m) => m.aika) && (o.vastustajanMaalit || []).length === o.vastustajan;
+    const maalit = [
+      ...o.maalit.map((m) => ({ ...m, omat: true, tekija: sukunimi(nimi(m.maali)), syottajat: m.syotot.map((s) => sukunimi(nimi(s))) })),
+      ...(ajoin ? o.vastustajanMaalit.map((m) => ({ ...m, omat: false,
+        tekija: m.maali ? sukunimi(m.maali) : o.vastustaja, syottajat: (m.syotot || []).map(sukunimi) })) : []),
     ];
-    if (omatAjoin && vierasAjoin) tapahtumat.sort((a, b) => a.aika.localeCompare(b.aika));
+    if (ajoin) maalit.sort((a, b) => a.aika.localeCompare(b.aika));
     let me = 0, he = 0;
-    const maaliRivit = tapahtumat.map((m) => {
+    const maaliRivit = maalit.map((m) => {
       m.omat ? me++ : he++;
-      const tilanne = omatAjoin && vierasAjoin ? (koti ? `${me}-${he}` : `${he}-${me}`) : "";
-      const aika = m.aika ? m.aika.replace(":", ".") : "";
-      const tekija = m.omat ? nimi(m.maali) : m.maali ?? o.vastustaja;
-      const syottajat = (m.syotot || []).map(m.omat ? nimi : (x) => x);
-      const teksti = tekija + (syottajat.length ? ` (${syottajat.join(", ")})` : "");
-      return rivi("vo-maali" + (m.omat ? "" : " vo-vieras"),
-        el("span", { class: "vo-aika" }, aika),
-        el("span", { class: "vo-tilanne" }, tilanne),
-        el("span", { class: "vo-tekija" }, teksti + (m.erikois ? " " + m.erikois : "")));
+      return rivi(vari(m.omat) + " ttx-maali",
+        sarake("ttx-aika", aika(m.aika)),
+        sarake("ttx-tilanne", ajoin ? kotiEka(me, he) : ""),
+        sarake("ttx-teksti", m.tekija + (m.syottajat.length ? ` (${m.syottajat.join(",")})` : "") +
+          (m.erikois ? " " + m.erikois.toLowerCase() : "")));
     });
 
-    // Jäähyt molemmilta joukkueilta aikajärjestyksessä, jos ajat on kirjattu.
-    const SYYT = { EST: "estäminen", POI: "poikittainen maila", KAM: "kampitus", KOU: "koukkaaminen",
-      HUI: "huitominen", JR: "joukkuerangaistus" };
+    // Maalivahdit: torjunnat erittäin, jos kirjattu.
+    const torjunnat = (erat, yht) =>
+      yht == null ? "–" : (erat ? erat.join("+ ") + " = " : "") + yht;
+    const mvRivit = [
+      ...o.maalivahdit.map((m) => ({ omat: true, nimi: sukunimi(nimi(m.pelaaja)), erat: m.erat, yht: m.torjunnat })),
+      ...(o.vastustajanMaalivahti ? [{ omat: false, nimi: sukunimi(o.vastustajanMaalivahti.nimi),
+        erat: o.vastustajanMaalivahti.erat, yht: o.vastustajanMaalivahti.torjunnat }] : []),
+    ].sort((a, b) => (a.omat === koti ? -1 : 1) - (b.omat === koti ? -1 : 1))
+      .map((m) => rivi(vari(m.omat) + " ttx-mv", sarake("", m.nimi), sarake("ttx-oikea", torjunnat(m.erat, m.yht))));
+
+    // Jäähyt molemmilta joukkueilta aikajärjestyksessä.
     const jaahyt = [
-      ...o.jaahyt.map((j) => ({ ...j, omat: true, kuka: nimi(j.pelaaja) })),
-      ...(o.vastustajanJaahyt || []).map((j) => ({ ...j, omat: false, kuka: j.pelaaja ?? o.vastustaja })),
+      ...o.jaahyt.map((j) => ({ ...j, omat: true, kuka: sukunimi(nimi(j.pelaaja)) })),
+      ...(o.vastustajanJaahyt || []).map((j) => ({ ...j, omat: false, kuka: j.pelaaja ? sukunimi(j.pelaaja) : o.vastustaja })),
     ];
     if (jaahyt.every((j) => j.aika)) jaahyt.sort((a, b) => a.aika.localeCompare(b.aika));
-    const jaahyRivit = jaahyt.map((j) => rivi("vo-maali" + (j.omat ? "" : " vo-vieras"),
-      el("span", { class: "vo-aika" }, j.aika ? j.aika.replace(":", ".") : ""),
-      el("span", { class: "vo-tilanne" }, j.min + " min"),
-      el("span", { class: "vo-tekija" }, j.kuka + (j.syy ? `, ${SYYT[j.syy] ?? j.syy}` : "") + (j.kumoutui ? " (kumoutui)" : ""))));
+    const jaahyRivit = jaahyt.map((j) => rivi(vari(j.omat) + " ttx-maali",
+      sarake("ttx-aika", aika(j.aika)),
+      sarake("ttx-tilanne", j.min + "min"),
+      sarake("ttx-teksti", j.kuka + (j.syy ? " " + (SYYT[j.syy] ?? j.syy) : "") + (j.kumoutui ? " (kumoutui)" : ""))));
 
-    const mv = o.maalivahdit.map((m) => rivi("",
-      nimi(m.pelaaja) + (m.torjunnat != null ? ` ${m.torjunnat} torjuntaa` : "") + `, ${m.paastetyt} päästettyä`));
-    const vmv = o.vastustajanMaalivahti;
-    if (vmv) mv.push(rivi("vo-vieras-rivi",
-      vmv.nimi + (vmv.torjunnat != null ? ` ${vmv.torjunnat} torjuntaa` : "") + `, ${o.omat} päästettyä`));
+    const tyhja = () => rivi("ttx-tyhja", "\u00a0");
+    const navi = (teksti, kohde, otsikko) => {
+      const b = el("button", { type: "button", title: otsikko }, teksti);
+      if (kohde < 0 || kohde >= ottelut.length) b.disabled = true;
+      b.onclick = () => naytaViimeisin(kohde);
+      return b;
+    };
 
     document.getElementById("viimeisin").replaceChildren(
-      rivi("vo-otsikko", "VIIMEISIN OTTELU"),
-      rivi("vo-pvm", [`${viikonpaiva} ${p}.${k}.${v}`, o.paikka, kausi.nimi].filter(Boolean).join(" · ")),
-      rivi("vo-tulos",
-        el("span", {}, `${joukkueet[0]} - ${joukkueet[1]}`),
-        el("span", { class: "vo-luku" }, tulos + lisa)),
-      rivi("vo-ratkaisu", { V: "Voitto", JV: "Jatkoaikavoitto", JH: "Jatkoaikatappio", TP: "Tasapeli", H: "Tappio" }[otteluTulos(o)]),
-      el("h2", {}, omatAjoin && vierasAjoin ? "Maalit" : "Salemin maalit"),
-      ...(maaliRivit.length ? maaliRivit : [rivi("vo-tyhja", "Ei maaleja")]),
-      el("h2", {}, vmv ? "Maalivahdit" : "Maalivahti"),
-      ...mv,
-      el("h2", {}, "Jäähyt"),
-      ...(jaahyRivit.length ? jaahyRivit : [rivi("", "Ei jäähyjä")]),
-      el("h2", {}, "Kokoonpano"),
-      rivi("vo-kokoonpano", o.pelanneet.map(nimi).join(", ")),
+      el("div", { class: "ttx-ruutu" },
+        rivi("ttx-banneri",
+          sarake("ttx-laji", "JÄÄKIEKKO"),
+          sarake("ttx-sarja", `HARRASTESARJA ${p}.${k}.`),
+          sarake("ttx-alasivu", `${alasivu + 1}/${ottelut.length}`)),
+        rivi("ttx-otsikko",
+          sarake("ttx-joukkueet", `${joukkueet[0]} - ${joukkueet[1]}`),
+          sarake("ttx-tulos", `${kotiEka(o.omat, o.vastustajan)}${o.jatkoaika ? " ja" : ""}${erat}`)),
+        tyhja(),
+        ...(maaliRivit.length ? maaliRivit : [rivi("ttx-valkoinen", "Ei maaleja")]),
+        tyhja(),
+        rivi("ttx-valkoinen ttx-mv", sarake("", "Maalivahdit"),
+          sarake("ttx-oikea", o.yleiso != null ? `Yleisöä: ${o.yleiso}` : "")),
+        ...mvRivit,
+        tyhja(),
+        rivi("ttx-valkoinen", "Jäähyt"),
+        ...(jaahyRivit.length ? jaahyRivit : [rivi("ttx-valkoinen", "Ei jäähyjä")]),
+        tyhja(),
+        rivi("ttx-valkoinen", "Salem Zealots:"),
+        rivi(vari(true), o.pelanneet.map((a) => sukunimi(nimi(a))).join(", ")),
+        ...(o.paikka ? [tyhja(), rivi("ttx-valkoinen", o.paikka)] : [])),
+      el("div", { class: "ttx-navi" },
+        navi("‹", alasivu - 1, "Uudempi ottelu"),
+        el("span", { class: "ttx-sivulaatikko" }, "235"),
+        navi("›", alasivu + 1, "Vanhempi ottelu")),
     );
   }
 

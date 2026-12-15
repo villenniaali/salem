@@ -105,23 +105,29 @@ tbody tr:nth-child(even) td { color: var(--vihrea); }
 .rivita { white-space: normal; min-width: 200px; }
 .luku { text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Viimeisin ottelu (P235) */
-.vo-otsikko { color: var(--syaani); text-transform: uppercase; margin-top: 16px; }
-.vo-pvm { color: var(--syaani); }
-.vo-tulos {
-  display: flex; justify-content: space-between; gap: 12px;
-  margin-top: 10px; padding: 2px 8px;
-  background: var(--sininen); color: var(--keltainen);
-  font-size: 1.5em; text-transform: uppercase;
+/* P235 Viimeisin ottelu: teksti-tv-ruutu */
+.ttx-ruutu { margin-top: 16px; max-width: 40em; }
+.ttx-r { min-height: 1.1em; }
+.ttx-banneri { display: flex; background: var(--sininen); color: var(--teksti); white-space: nowrap; }
+.ttx-laji { background: var(--vihrea); color: var(--sininen); padding: 0 1.5em 0 1em; }
+.ttx-sarja { flex: 1; padding-left: 1em; text-transform: uppercase; overflow: hidden; }
+.ttx-alasivu { padding: 0 0.5em; }
+.ttx-otsikko { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1em; margin-top: 6px; }
+.ttx-joukkueet { color: var(--teksti); }
+.ttx-tulos { color: var(--vihrea); white-space: nowrap; }
+.ttx-maali { display: grid; grid-template-columns: 2.6em 2.4em 1fr; gap: 0 0.4em; }
+.ttx-mv { display: flex; justify-content: space-between; gap: 1em; }
+.ttx-oikea { white-space: nowrap; }
+.ttx-koti { color: var(--vihrea); }
+.ttx-vieras { color: var(--syaani); }
+.ttx-valkoinen { color: var(--teksti); }
+.ttx-navi { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
+.ttx-navi button {
+  font: inherit; font-size: 1.3em; color: var(--teksti); background: var(--tausta);
+  border: 1px solid var(--teksti); border-radius: 0; padding: 0 16px; cursor: pointer;
 }
-.vo-luku { white-space: nowrap; }
-.vo-ratkaisu { color: var(--vihrea); margin-top: 4px; }
-.vo-maali { display: grid; grid-template-columns: 3.2em 3em 1fr; gap: 0 8px; }
-.vo-aika { color: var(--syaani); text-align: right; }
-.vo-tilanne { color: var(--keltainen); }
-.vo-vieras .vo-tekija { color: var(--punainen); }
-.vo-vieras-rivi { color: var(--punainen); }
-.vo-kokoonpano { color: var(--teksti); }
+.ttx-navi button:disabled { opacity: 0.3; cursor: default; }
+.ttx-sivulaatikko { border: 2px solid var(--keltainen); color: var(--keltainen); padding: 0 20px; font-size: 1.3em; }
 
 nav.fastext {
   display: grid;
