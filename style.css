@@ -124,3 +124,13 @@ footer {
   color: var(--syaani);
   font-size: 0.85em;
 }
+
+/* Kapealla näytöllä M/O- ja S/O-sarakkeet piiloon, jotta pistepörssi mahtuu ruutuun. */
+@media (max-width: 600px) {
+  #pelaajat th:nth-last-child(2), #pelaajat td:nth-last-child(2),
+  #pelaajat th:nth-last-child(3), #pelaajat td:nth-last-child(3) { display: none; }
+  body { font-size: 18px; }
+  .ttx-ylarivi, header, main, nav.fastext, footer { padding: 0 10px; }
+  .ttx-ylarivi { padding-top: 10px; }
+  #pelaajat th, #pelaajat td { padding-right: 5px; }
+}
