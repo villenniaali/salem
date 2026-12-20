@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Salem-TV – ottelupäivitys</title>
+<!--
+  Teksti-tv-tyylinen ottelupäivitys somea varten (1080×1350 kun kuvataan
+  540×675-ikkunassa kaksinkertaisella tarkkuudella).
+  Avaa: marketing/teksti-tv.html?pvm=2026-12-20  (ilman pvm:ää viimeisin ottelu)
+-->
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=block" rel="stylesheet">
+<style>
+  :root {
+    --musta: #000; --valk: #fff; --kelt: #ff0; --syaani: #0ff;
+    --vihr: #0f0; --sin: #00f; --pun: #f00; --mag: #f0f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--musta); }
+  body {
+    width: 540px; height: 675px; overflow: hidden;
+    font-family: "VT323", "Courier New", monospace;
+    color: var(--valk); font-size: 22px; line-height: 1.12;
+    padding: 14px 18px; display: flex; flex-direction: column;
+  }
+  .rivi { display: flex; justify-content: space-between; white-space: pre; }
+  .ylapalkki { font-size: 20px; }
+  .ylapalkki .sivu { color: var(--valk); }
+  .ylapalkki .kanava { color: var(--kelt); margin-left: 10px; }
+  .banneri {
+    background: var(--sin); color: var(--kelt); font-size: 36px;
+    padding: 4px 10px; margin: 8px 0 10px; letter-spacing: 2px;
+  }
+  .sarja { color: var(--syaani); }
+  .ottelu { margin-top: 14px; font-size: 26px; }
+  .ottelu .koti { color: var(--vihr); }
+  .tulos {
+    color: var(--kelt); font-size: 92px; line-height: 0.9;
+    text-align: center; margin: 12px 0 2px; letter-spacing: 4px;
+  }
+  .erat { text-align: center; color: var(--syaani); font-size: 22px; }
+  .otsikko { color: var(--syaani); margin: 18px 0 6px; font-size: 24px; }
+  .pisteet .rivi { font-size: 25px; padding: 0 6px; }
+  .pisteet .rivi:nth-child(even) { color: var(--vihr); }
+  .pisteet .luku { color: inherit; }
+  .pisteet .p { color: var(--kelt); }
+  .alapalkki { margin-top: auto; display: flex; font-size: 20px; }
+  .alapalkki span { flex: 1; text-align: center; color: var(--musta); padding: 2px 0; }
+</style>
+</head>
+<body>
+  <div class="rivi ylapalkki"><span><span class="sivu">P235</span><span class="kanava">SALEM-TV</span></span><span id="pvm" style="color:var(--kelt)"></span></div>
+  <div class="banneri">SALEM ZEALOTS</div>
+  <div class="sarja" id="sarja"></div>
+  <div class="ottelu rivi" id="ottelu"></div>
+  <div class="tulos" id="tulos"></div>
+  <div class="erat" id="erat"></div>
+  <div class="otsikko">SALEMIN PISTEET</div>
+  <div class="pisteet" id="pisteet"></div>
+  <div class="alapalkki">
+    <span style="background:var(--pun)">Tulokset</span>
+    <span style="background:var(--vihr)">Pörssi</span>
+    <span style="background:var(--kelt)">Ottelut</span>
+    <span style="background:var(--syaani)">Salem</span>
+  </div>
+<script src="../data/tilastot.js"></script>
+<script>
+  const parametri = new URLSearchParams(location.search).get("pvm");
+  // Etsitään ottelu kaikista kausista (uusin kausi ensin).
+  let kausi, ottelu;
+  for (const k of window.TILASTOT.kaudet) {
+    const lista = (k.ottelut || []).filter((o) => !parametri || o.pvm === parametri);
+    if (lista.length) { kausi = k; ottelu = lista[lista.length - 1]; break; }
+  }
+  const pelaaja = Object.fromEntries(kausi.pelaajat.map((p) => [p.id, p]));
+  // Sukunimi; kaksiosaiset sukunimet säilytetään.
+  const KAKSIOSAISET = ["Walker Langholz", "Hieta-Aho"];
+  const sukunimi = (id) => {
+    const nimi = pelaaja[id].nimi;
+    return KAKSIOSAISET.find((s) => nimi.endsWith(s)) || nimi.split(" ").pop();
+  };
+
+  const [v, k, p] = ottelu.pvm.split("-");
+  const viikonpaiva = ["su", "ma", "ti", "ke", "to", "pe", "la"][new Date(ottelu.pvm).getDay()];
+  document.getElementById("pvm").textContent = `${viikonpaiva} ${+p}.${+k}.${v}`;
+  document.getElementById("sarja").textContent = `${kausi.nimi.toUpperCase()}${ottelu.paikka ? "  " + ottelu.paikka.toUpperCase() : ""}`;
+
+  const koti = ottelu.koti ? "Salem Zealots" : ottelu.vastustaja;
+  const vieras = ottelu.koti ? ottelu.vastustaja : "Salem Zealots";
+  document.getElementById("ottelu").innerHTML =
+    `<span class="koti">${koti}</span><span>–</span><span>${vieras}</span>`;
+  const [km, vm] = ottelu.koti ? [ottelu.omat, ottelu.vastustajan] : [ottelu.vastustajan, ottelu.omat];
+  document.getElementById("tulos").textContent = `${km}–${vm}${ottelu.jatkoaika ? " ja" : ""}`;
+  if (ottelu.erat) {
+    document.getElementById("erat").textContent =
+      "(" + ottelu.erat.map(([o, x]) => (ottelu.koti ? `${o}–${x}` : `${x}–${o}`)).join(", ") + ")";
+  }
+
+  // Pisteet: eniten pisteitä ensin, tasapisteissä enemmän maaleja, sitten aakkoset.
+  const tilasto = {};
+  const lisaa = (id, kentta) => { (tilasto[id] ||= { id, M: 0, S: 0 })[kentta]++; };
+  for (const m of ottelu.maalit) { lisaa(m.maali, "M"); m.syotot.forEach((s) => lisaa(s, "S")); }
+  const rivit = Object.values(tilasto)
+    .map((r) => ({ ...r, P: r.M + r.S, nimi: sukunimi(r.id) }))
+    .sort((a, b) => b.P - a.P || b.M - a.M || a.nimi.localeCompare(b.nimi, "fi"));
+  document.getElementById("pisteet").innerHTML = rivit
+    .map((r) => `<div class="rivi"><span>${r.nimi}</span><span>${r.M}+${r.S}=<span class="p">${r.P}</span></span></div>`)
+    .join("");
+</script>
+</body>
+</html>
