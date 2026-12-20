@@ -1,0 +1,160 @@
+/* Teksti-tv-tyylinen ulkoasu: musta tausta, kirkkaat perusvärit, kiinteälevyinen fontti. */
+:root {
+  --tausta: #000000;
+  --pinta: #000000;
+  --teksti: #ffffff;
+  --himmea: #00ffff;      /* syaani */
+  --raja: #000000;
+  --korostus: #ffff00;    /* keltainen */
+  --sininen: #0000ff;
+  --punainen: #ff0000;
+  --vihrea: #00ff00;
+  --keltainen: #ffff00;
+  --syaani: #00ffff;
+  --magenta: #ff00ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 22px;
+  background: var(--tausta);
+  color: var(--teksti);
+  line-height: 1.1;
+}
+
+.ttx-ylarivi, header, main, nav.fastext, footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.ttx-ylarivi {
+  display: flex;
+  gap: 12px;
+  padding-top: 12px;
+  white-space: nowrap;
+}
+#ttx-sivu { color: var(--teksti); }
+.ttx-nimi { color: var(--keltainen); flex: 1; }
+#ttx-aika { color: var(--keltainen); font-variant-numeric: tabular-nums; }
+
+header { padding-top: 10px; }
+h1 {
+  margin: 0;
+  padding: 2px 10px;
+  background: var(--sininen);
+  color: var(--keltainen);
+  font-size: 2.2rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#kausi {
+  margin-top: 10px;
+  font: inherit;
+  color: var(--keltainen);
+  background: var(--tausta);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#kausi:disabled { appearance: none; color: var(--keltainen); opacity: 1; }
+#tilanne { margin-left: 12px; color: var(--syaani); }
+[hidden] { display: none !important; }
+
+h2 {
+  margin: 24px 0 6px;
+  font-size: 1.15em;
+  font-weight: normal;
+  color: var(--syaani);
+  text-transform: uppercase;
+}
+
+.virhe:empty { display: none; }
+.virhe { color: var(--punainen); }
+
+.kortit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0 16px;
+  margin-top: 16px;
+}
+.kortti { padding: 4px 0; }
+.kortti-arvo { font-size: 2rem; color: var(--keltainen); font-variant-numeric: tabular-nums; }
+.kortti-otsikko { color: var(--syaani); }
+
+.taulukko-kehys { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0 8px 0 0; text-align: left; white-space: nowrap; }
+th {
+  font-weight: normal;
+  color: var(--syaani);
+  cursor: help;
+}
+td { color: var(--teksti); }
+/* Pisteet keltaisella, kuten tulostaulukoissa. */
+#pelaajat td:nth-last-child(5), #joukkue td:last-child { color: var(--keltainen); }
+tbody tr:nth-child(even) td { color: var(--vihrea); }
+#pelaajat tbody tr:nth-child(even) td:nth-last-child(5) { color: var(--keltainen); }
+.rivita { white-space: normal; min-width: 200px; }
+.luku { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* P235 Viimeisin ottelu: teksti-tv-ruutu */
+.ttx-ruutu { margin-top: 16px; max-width: 40em; }
+.ttx-r { min-height: 1.1em; }
+.ttx-banneri { display: flex; background: var(--sininen); color: var(--teksti); white-space: nowrap; }
+.ttx-laji { background: var(--vihrea); color: var(--sininen); padding: 0 1.5em 0 1em; }
+.ttx-sarja { flex: 1; padding-left: 1em; text-transform: uppercase; overflow: hidden; }
+.ttx-alasivu { padding: 0 0.5em; }
+.ttx-otsikko { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1em; margin-top: 6px; }
+.ttx-joukkueet { color: var(--teksti); }
+.ttx-tulos { color: var(--vihrea); white-space: nowrap; }
+.ttx-maali { display: grid; grid-template-columns: 2.6em 2.4em 1fr; gap: 0 0.4em; }
+.ttx-mv { display: flex; justify-content: space-between; gap: 1em; }
+.ttx-oikea { white-space: nowrap; }
+.ttx-koti { color: var(--vihrea); }
+.ttx-vieras { color: var(--syaani); }
+.ttx-valkoinen { color: var(--teksti); }
+.ttx-navi { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
+.ttx-navi button {
+  font: inherit; font-size: 1.3em; color: var(--teksti); background: var(--tausta);
+  border: 1px solid var(--teksti); border-radius: 0; padding: 0 16px; cursor: pointer;
+}
+.ttx-navi button:disabled { opacity: 0.3; cursor: default; }
+.ttx-sivulaatikko { border: 2px solid var(--keltainen); color: var(--keltainen); padding: 0 20px; font-size: 1.3em; }
+
+nav.fastext {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 28px;
+}
+nav.fastext a { text-decoration: none; }
+nav.fastext a:hover, nav.fastext a:focus-visible { text-decoration: underline; }
+.punainen { color: var(--punainen); }
+.vihrea { color: var(--vihrea); }
+.keltainen { color: var(--keltainen); }
+.syaani { color: var(--syaani); }
+
+footer {
+  margin-top: 16px;
+  padding-bottom: 24px;
+  color: var(--syaani);
+  font-size: 0.85em;
+}
+
+/* Kapealla näytöllä M/O- ja S/O-sarakkeet piiloon, jotta pistepörssi mahtuu ruutuun. */
+@media (max-width: 600px) {
+  #pelaajat th:nth-last-child(2), #pelaajat td:nth-last-child(2),
+  #pelaajat th:nth-last-child(3), #pelaajat td:nth-last-child(3) { display: none; }
+  body { font-size: 18px; }
+  .ttx-ylarivi, header, main, nav.fastext, footer { padding: 0 10px; }
+  .ttx-ylarivi { padding-top: 10px; }
+  #pelaajat th, #pelaajat td { padding-right: 5px; }
+}

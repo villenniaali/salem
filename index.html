@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salem Zealots – tilastot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ttx-ylarivi" aria-hidden="true">
+    <span id="ttx-sivu">P201</span><span class="ttx-nimi">SALEM-TV</span><span id="ttx-aika"></span>
+  </div>
+  <header>
+    <h1 id="otsikko">Salem Zealots</h1>
+    <select id="kausi" aria-label="Kausi"></select>
+    <span id="tilanne"></span>
+  </header>
+  <main>
+    <p id="virhe" class="virhe"></p>
+    <section id="yhteenveto" class="kortit" data-osio="yhteenveto"></section>
+
+    <h2 data-osio="joukkue">Joukkue</h2>
+    <section id="joukkue" data-osio="joukkue"></section>
+
+    <h2 id="porssi" data-osio="porssi">Pistepörssi</h2>
+    <section id="pelaajat" data-osio="porssi"></section>
+
+    <section id="viimeisin" data-osio="viimeisin" hidden></section>
+
+    <h2 data-osio="maalivahdit">Maalivahdit</h2>
+    <section id="maalivahdit" data-osio="maalivahdit"></section>
+
+    <h2 data-osio="ottelut">Ottelut</h2>
+    <section id="ottelut" data-osio="ottelut"></section>
+  </main>
+  <nav class="fastext" aria-label="Pikavalinnat">
+    <a href="#viimeisin" data-sivu="viimeisin" class="punainen">Viim. ottelu</a>
+    <a href="#porssi" data-sivu="0" class="vihrea">Pörssi</a>
+    <a href="#ottelut" data-sivu="0" class="keltainen">Ottelut</a>
+    <a href="#porssi" data-sivu="kaikki" class="syaani">All-time</a>
+  </nav>
+  <footer>
+    O = ottelut, M = maalit, S = syötöt, P = pisteet, J = jäähyminuutit,
+    C = kapteeni, A = varakapteeni,
+    /O = per ottelu. Vie hiiri sarakeotsikon päälle nähdäksesi selitteen.
+  </footer>
+  <script src="data/tilastot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
