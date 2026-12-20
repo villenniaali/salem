@@ -98,3 +98,20 @@ ja vastustajan maalivahdin `vastustajanMaalivahti: { nimi: "Nimi", torjunnat: 43
 
 Jos ottelutiedoissa viitataan pelinumeroon, jota ei ole `pelaajat`-listassa,
 sivulle tulee virheilmoitus.
+
+## Otteluiden haku tulospalvelusta
+
+Talvisarjan 2026–27 ottelut voi hakea automaattisesti
+tulospalvelu.leijonat.fi:stä:
+
+```sh
+python3 tyokalut/hae-ottelut.py             # näyttää puuttuvat ottelut
+python3 tyokalut/hae-ottelut.py --kirjoita  # lisää ne data/tilastot.js:ään
+python3 tyokalut/hae-ottelut.py --ottelu 2731002  # tulostaa yhden ottelun
+```
+
+Skripti hakee lohkon pelatut Salemin ottelut, ohittaa ne, joiden
+ottelunumero (`ott.nr ...`) on jo tiedostossa, ja muodostaa muille
+maalit, syötöt, jäähyt, erät ja maalivahtien torjunnat. Pelaajat
+yhdistetään kauden pelaaja-id:ihin nimen perusteella; uuden pelaajan
+kohdalle jää `TODO`, jolloin pelaaja lisätään kauden `pelaajat`-listaan käsin.
